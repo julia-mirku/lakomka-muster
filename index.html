@@ -910,7 +910,7 @@ const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
 function frame(now){run=false;const h=innerHeight;let again=false;tp.forEach((t,i)=>{const o=st[i];const y=t.getBoundingClientRect().top;
  t.style.setProperty('--s',Math.min(1,Math.max(0,(h-y)/(h+200))).toFixed(4));
  if(y>h+40){o.t0=null;o.p=0;o.done=false}
- else if(!o.done){if(o.t0===null)o.t0=now;const tp_=Math.min(1,(now-o.t0)/DUR);const sp=Math.min(1,Math.max(0,(h-y)/(h*0.72)));o.p=Math.max(o.p,ease(tp_),sp);if(o.p>=1){o.p=1;o.done=true}else again=true}
+ else if(!o.done){if(o.t0===null)o.t0=now;const tp_=Math.min(1,(now-o.t0)/DUR);const sp=i===0?Math.min(1,Math.max(0,(h-y)/(h-60))):Math.min(1,Math.max(0,(h-y)/(h*0.72)));o.p=Math.max(o.p,ease(tp_),sp);if(o.p>=1){o.p=1;o.done=true}else again=true}
  t.style.setProperty('--p',o.p.toFixed(4))});if(again)kick()}
 function kick(){if(!run){run=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);kick()})();
