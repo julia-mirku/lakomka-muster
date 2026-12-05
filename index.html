@@ -426,6 +426,13 @@ a.newband .go{color:var(--beet)}
 footer{color:var(--muted);padding-top:60px}
 footer .brand .nm{color:var(--ink)}
 footer a:hover{color:var(--beet)}
+
+/* ===== v5: neighbours end at the same line ===== */
+.hrs li{gap:14px;align-items:baseline}.hrs li span:last-child{text-align:right}.hrs li span:first-child{flex:none}
+.hero .wrap{align-items:end}
+.facts{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:24px}
+.facts span{background:none;border-radius:0;padding:0 0 0 26px;position:relative;font-size:14.5px;font-weight:700}
+.facts span:before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--sand);color:var(--dill);font-size:11px;display:grid;place-items:center;margin-top:2px}
 </style>
 </head>
 <body>
@@ -638,7 +645,7 @@ footer a:hover{color:var(--beet)}
 <script>
 const T={
 de:{
-r44:'4,4',r47:'4,7',cz:'Zürich',cs:'Stansstad',today:'heute',sunz:'Sonntag · offen nur an Verkaufssonntagen',sunrow:'nur Verkaufssonntage 10 – 18',ot:["", "Am Fetten Donnerstag gibt es bei uns Pączki.", "Der slowakische Senf wird in Bewertungen extra gelobt.", "Pribináček – der Klassiker für Kinder und Erwachsene.", "Wareniki und Kiewer Torte – fürs Fest oder einfach so.", "Borjomi aus Georgien und kaukasische Saucen."],
+r44:'4,4',r47:'4,7',cz:'Zürich',cs:'Stansstad',today:'heute',sunz:'Sonntag · offen nur an Verkaufssonntagen',sunrow:'nur Verkaufssonntage 10 – 18',ot:["", "Am Fetten Donnerstag gibt es bei uns Pączki.", "Der slowakische Senf wird in Bewertungen extra gelobt.", "Pribináček – der Klassiker für Kinder und Erwachsene.", "Wareniki und Kiewer Torte – fürs Fest oder einfach so.", "Borjomi aus Georgien und kaukasische Saucen."],
 fl:["Alles", "Polen", "Slowakei", "Tschechien", "Ukraine", "Kaukasus"],
 nbgo:'Vorbestellen →',
 nhand:'Lakomka heisst «Leckermaul».',
@@ -693,7 +700,7 @@ zo:'Seit September 2019',zf1:'Haltestelle Waldgarten',zf2:'Parkplätze vor dem L
 so:'Seit Oktober 2021',sf1:'170 m² Verkaufsfläche',sf2:'Parkplatz am Eingang',sf3:'Einige Neuheiten nur hier',
 foot:'Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht'},
 en:{
-r44:'4.4',r47:'4.7',cz:'Zurich',cs:'Stansstad',today:'today',sunz:'Sunday · open on sale Sundays only',sunrow:'sale Sundays only, 10 – 18',ot:["", "On Fat Thursday we have pączki.", "Reviewers single out the Slovak mustard.", "Pribináček – the classic for kids and grown-ups.", "Varenyky and Kyiv cake – for a celebration or just because.", "Borjomi from Georgia and Caucasian sauces."],
+r44:'4.4',r47:'4.7',cz:'Zurich',cs:'Stansstad',today:'today',sunz:'Sunday · open on sale Sundays only',sunrow:'sale Sundays only, 10 – 18',ot:["", "On Fat Thursday we have pączki.", "Reviewers single out the Slovak mustard.", "Pribináček – the classic for kids and grown-ups.", "Varenyky and Kyiv cake – for a celebration or just because.", "Borjomi from Georgia and Caucasian sauces."],
 fl:["All", "Poland", "Slovakia", "Czechia", "Ukraine", "Caucasus"],
 nbgo:'Pre-order →',
 nhand:'Lakomka means “sweet tooth”.',
