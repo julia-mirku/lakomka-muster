@@ -433,6 +433,11 @@ footer a:hover{color:var(--beet)}
 .facts{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:24px}
 .facts span{background:none;border-radius:0;padding:0 0 0 26px;position:relative;font-size:14.5px;font-weight:700}
 .facts span:before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--sand);color:var(--dill);font-size:11px;display:grid;place-items:center;margin-top:2px}
+
+/* ===== v7: no divider lines, one soft tint ===== */
+.edge{display:none!important}
+#liste{background:linear-gradient(180deg,var(--cream) 0,#eef0df 160px,#eef0df calc(100% - 160px),var(--cream) 100%)!important}
+#liste .chip,#liste .own input{background:#fbfaf2}
 </style>
 </head>
 <body>
