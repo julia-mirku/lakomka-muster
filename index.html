@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="de-CH" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex">
+<title>Lakomka – Osteuropäische Spezialitäten · Zürich & Stansstad</title>
+<meta name="description" content="Osteuropäische Spezialitäten aus Polen, der Slowakei, Tschechien, der Ukraine und dem Kaukasus – in Zürich-Schwamendingen und Stansstad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f1e5; --paper:#fffaf0; --sand:#efe4cf; --ink:#1f1b16; --muted:#6b6255;
+  --beet:#9b2335; --beet2:#7d1a2a; --dill:#3d6a3a; --mustard:#e3ae35; --line:#e2d6bf;
+  --ease:cubic-bezier(.2,.7,.2,1); --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:700}
+h2 em,h1 em{font-style:normal;color:var(--beet)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--dill);margin-bottom:14px}
+.kicker:before{content:"";width:26px;height:3px;border-radius:3px;background:var(--mustard)}
+.sub{color:var(--muted);font-size:18px;max-width:640px;margin-top:14px}
+.sub b{color:var(--ink)}
+section{padding:96px 0}
+
+/* draft bar */
+.draft{background:var(--ink);color:#d9cfbd;font-size:13px;text-align:center;padding:7px 16px;line-height:1.35;cursor:pointer}
+.draft b{color:var(--mustard);font-weight:700}
+.draft a{color:inherit;text-decoration:none}
+.draft a:hover{text-decoration:underline;text-underline-offset:2px}
+
+/* header */
+.top{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s,box-shadow .3s}
+.top.scrolled{border-color:var(--line);box-shadow:0 10px 30px -24px rgba(31,27,22,.5)}
+.top.hide{transform:translateY(-110%)}
+.top .wrap{display:flex;align-items:center;gap:26px;height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mk{width:40px;height:40px;border-radius:12px;background:var(--beet);display:grid;place-items:center;color:#fff;font:800 20px Unbounded;transition:transform .35s var(--ease)}
+.brand .nm{font:800 21px Unbounded;letter-spacing:-.02em}
+.brand .nm small{display:block;font:600 11px Manrope;color:var(--muted);letter-spacing:.04em;margin-top:2px}
+.brand:hover .mk{transform:rotate(-8deg) scale(1.06)}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:700;font-size:15px;padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}
+nav.main a:hover{background:var(--sand);color:var(--beet)}
+.langs{display:flex;background:var(--sand);border-radius:999px;padding:3px}
+.langs button{font-weight:800;font-size:13px;padding:6px 11px;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}
+.langs button:hover{color:var(--ink)}
+.langs button.on{background:var(--ink);color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:var(--sand);place-items:center}
+.burger span,.burger span:before,.burger span:after{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;position:relative;transition:transform .3s}
+.burger span:before,.burger span:after{content:"";position:absolute;left:0}
+.burger span:before{top:-6px}.burger span:after{top:6px}
+.burger.x span{background:transparent}.burger.x span:before{transform:translateY(6px) rotate(45deg)}.burger.x span:after{transform:translateY(-6px) rotate(-45deg)}
+.mmenu{position:fixed;inset:0;z-index:49;background:var(--cream);padding:120px 24px 30px;display:flex;flex-direction:column;gap:6px;transform:translateY(-102%);transition:transform .45s var(--ease)}
+.mmenu.open{transform:none}
+.mmenu a{font:700 26px Unbounded;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:16px;padding:15px 24px;border-radius:999px;text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s,background .25s,color .25s;white-space:nowrap}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.beet{background:var(--beet);color:#fff;box-shadow:0 14px 28px -16px rgba(155,35,53,.8)}
+.btn.beet:hover{background:var(--beet2);transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(155,35,53,.9)}
+.btn.line{box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.line:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.btn.soft{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.soft:hover{box-shadow:inset 0 0 0 2px var(--beet);color:var(--beet);transform:translateY(-2px)}
+
+/* hero */
+.hero{padding:56px 0 90px;background:linear-gradient(180deg,var(--cream),#f3e9d6)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{isolation:isolate;font-size:clamp(40px,5.6vw,74px);font-weight:800;margin:6px 0 22px}
+.hero h1 em{display:inline-block;position:relative}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.16em;background:var(--mustard);opacity:.55;z-index:-1;border-radius:4px}
+.hero .lead{font-size:19px;color:#3d362c;max-width:560px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.status{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.pill{display:inline-flex;align-items:center;gap:9px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 15px 8px 12px;font-size:14px;font-weight:600;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(31,27,22,.5)}
+.pill b{font-weight:800}
+.dot{width:9px;height:9px;border-radius:50%;background:#b9ad99;flex:none}
+.dot.open{background:#2f9e44;box-shadow:0 0 0 4px rgba(47,158,68,.18)}
+.dot.closed{background:var(--beet)}
+.stars{color:var(--mustard);letter-spacing:1px}
+
+.collage{position:relative;height:560px}
+.ph{position:absolute;background:#fff;padding:10px 10px 0;border-radius:16px;box-shadow:0 30px 60px -30px rgba(31,27,22,.55);transition:transform .45s var(--ease),box-shadow .45s,z-index 0s}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:9px}
+.ph .tag{position:absolute;left:-12px;bottom:26px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 12px 6px 10px;font:700 14px Manrope;display:flex;gap:8px;align-items:center;box-shadow:0 10px 20px -12px rgba(31,27,22,.5)}
+.ph .tag i{font-style:normal;font:800 11px Unbounded;background:var(--ink);color:#fff;border-radius:5px;padding:3px 6px}
+.ph:hover{transform:rotate(0) scale(1.04)!important;z-index:5;box-shadow:0 40px 70px -30px rgba(31,27,22,.6)}
+.ph.a{width:52%;height:300px;left:0;top:10px;transform:rotate(-4deg)}
+.ph.b{width:46%;height:270px;right:0;top:0;transform:rotate(3.5deg)}
+.ph.c{width:44%;height:250px;left:8%;bottom:0;transform:rotate(2.5deg)}
+.ph.d{width:50%;height:280px;right:2%;bottom:20px;transform:rotate(-3deg)}
+.ph{height:auto}
+.ph.a,.ph.b,.ph.c,.ph.d{padding-bottom:10px}
+.stamp{position:absolute;left:44%;top:44%;width:120px;height:120px;border-radius:50%;background:var(--beet);color:#fff;display:grid;place-items:center;text-align:center;font:800 13px/1.2 Unbounded;transform:rotate(-12deg);z-index:6;box-shadow:0 16px 30px -14px rgba(155,35,53,.9);border:3px dashed rgba(255,255,255,.55);outline:6px solid var(--beet);transition:transform .4s var(--ease)}
+.stamp:hover{transform:rotate(0) scale(1.06)}
+.stamp span{display:block;font-size:30px}
+
+/* sortiment */
+#sortiment{background:#f3e9d6}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.cat{background:var(--paper);border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease),box-shadow .35s;display:flex;flex-direction:column}
+.cat .im{aspect-ratio:4/3;overflow:hidden;background:var(--sand)}
+.cat .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.cat .tx{padding:20px 22px 24px}
+.cat h3{font-size:20px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.cat h3 .n{font:800 12px Manrope;color:var(--beet);background:#f6e3e3;border-radius:6px;padding:2px 7px}
+.cat p{color:var(--muted);font-size:15.5px}
+@media (hover:hover){.cat:hover{transform:translateY(-5px);box-shadow:0 0 0 2px var(--beet),0 30px 50px -30px rgba(31,27,22,.55)}.cat:hover .im img{transform:scale(1.06)}}
+.cat.tap{box-shadow:0 0 0 2px var(--beet)}
+.newband{margin-top:34px;display:flex;align-items:center;gap:18px;background:var(--ink);color:#efe6d4;border-radius:var(--r);padding:22px 28px}
+.newband .ic{width:52px;height:52px;border-radius:14px;background:var(--mustard);color:var(--ink);display:grid;place-items:center;flex:none}
+.newband .ic svg{width:26px;height:26px}
+.newband b{color:#fff;font-size:18px;display:block}
+.newband span{font-size:15px;color:#cfc4b0}
+
+/* countries */
+#laender{background:var(--cream)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.tabs button{font-weight:800;font-size:15px;padding:11px 18px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);transition:all .25s var(--ease);display:flex;gap:9px;align-items:center}
+.tabs button i{font:800 11px Unbounded;font-style:normal;color:var(--muted);transition:color .25s}
+.tabs button:hover{box-shadow:inset 0 0 0 2px var(--ink);transform:translateY(-2px)}
+.tabs button.on{background:var(--ink);color:#fff;box-shadow:none}
+.tabs button.on i{color:var(--mustard)}
+.land{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:26px;background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line);min-height:430px}
+.land .lt{padding:44px 46px}
+.land h3{font-size:30px;font-weight:800;margin-bottom:6px}
+.land .from{color:var(--muted);font-weight:600;margin-bottom:22px}
+.land ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.land li{display:flex;gap:10px;align-items:flex-start;font-weight:600;padding:10px 12px;border-radius:12px;transition:background .2s}
+.land li:hover{background:var(--sand)}
+.land li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--beet);margin-top:9px;flex:none}
+.land .tip{margin-top:26px;font:600 26px/1.25 Caveat,cursive;color:var(--dill);display:flex;gap:12px}
+.land .tip:before{content:"→";font-family:Manrope;font-size:20px;margin-top:2px}
+.land .li{position:relative;background:var(--sand)}
+.land .li img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .45s var(--ease),transform .8s var(--ease)}
+.land .li img.out{opacity:0;transform:scale(1.04)}
+.land .flagline{position:absolute;left:22px;bottom:22px;background:rgba(31,27,22,.82);color:#fff;font:700 13px Manrope;padding:7px 13px;border-radius:999px;backdrop-filter:blur(6px)}
+.land .lt>*{transition:opacity .3s}
+.land.swap .lt>*{opacity:0}
+
+/* holidays */
+#feste{background:linear-gradient(180deg,var(--cream),#f6e9e2)}
+.fest{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.fc{position:relative;background:var(--paper);border-radius:var(--r);padding:30px 28px 30px;box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--ease),box-shadow .35s;overflow:hidden}
+.fc .when{font:800 12px Manrope;letter-spacing:.06em;color:var(--beet);margin-bottom:12px;display:block}
+.fc h3{font-size:22px;margin-bottom:12px}
+.fc p{color:var(--muted)}
+.fc .big{position:absolute;right:14px;bottom:-14px;font:800 92px/1 Unbounded;color:#f1e7d3;z-index:0;transition:transform .5s var(--ease),color .3s}
+.fc>*:not(.big){position:relative;z-index:1}
+@media (hover:hover){.fc:hover{transform:translateY(-5px);box-shadow:0 0 0 2px var(--mustard),0 30px 50px -30px rgba(31,27,22,.5)}.fc:hover .big{transform:rotate(-8deg) scale(1.08);color:#f3dcb0}}
+.sunday{margin-top:26px;display:flex;gap:20px;align-items:center;border:2px dashed var(--beet);border-radius:var(--r);padding:20px 26px;background:rgba(255,250,240,.6)}
+.sunday .d{font:800 15px Unbounded;color:#fff;background:var(--beet);border-radius:14px;padding:14px 16px;text-align:center;line-height:1.15;flex:none}
+.sunday .d small{display:block;font:700 11px Manrope;opacity:.85;margin-top:4px}
+.sunday p{color:#3d362c}
+.sunday b{color:var(--ink)}
+
+/* list */
+#liste{background:var(--ink);color:#efe6d4}
+#liste h2{color:#fff}
+#liste .kicker{color:var(--mustard)}
+#liste .sub{color:#cfc4b0}
+#liste .sub b{color:#fff}
+.lgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;margin-top:44px;align-items:start}
+.grp{margin-bottom:26px}
+.grp h4{font:700 13px Manrope;letter-spacing:.06em;color:#a99e8a;margin-bottom:12px}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.chip{font-weight:700;font-size:15px;padding:10px 14px;justify-content:flex-start;text-align:left;border-radius:999px;background:#2c2721;color:#efe6d4;box-shadow:inset 0 0 0 1px #3d362c;transition:all .2s var(--ease);display:inline-flex;gap:8px;align-items:center}
+.chip:before{content:"+";font-weight:800;color:var(--mustard)}
+.chip:hover{background:#3a332b;transform:translateY(-2px)}
+.chip.on{background:var(--mustard);color:var(--ink);box-shadow:none}
+.chip.on:before{content:"✓";color:var(--ink)}
+.own{display:flex;gap:8px;margin-top:6px}
+.own input{flex:1;min-width:0;font:600 15px Manrope;padding:12px 16px;border-radius:999px;border:0;background:#2c2721;color:#fff;box-shadow:inset 0 0 0 1px #3d362c;outline:none}
+.own input:focus{box-shadow:inset 0 0 0 2px var(--mustard)}
+.own button{font-weight:800;padding:0 18px;border-radius:999px;background:#efe6d4;color:var(--ink);transition:background .2s}
+.own button:hover{background:#fff}
+.slip{position:sticky;top:100px;background:#fffdf6;color:var(--ink);border-radius:6px;padding:30px 28px 26px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7);transform:rotate(1.2deg);background-image:repeating-linear-gradient(transparent 0 37px,#e6ddc9 37px 38px);background-position:0 89px}
+.slip:before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(227,174,53,.75);transform:rotate(-2deg)}
+.slip h3{font:700 34px/1 Caveat,cursive;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline}
+.slip h3 small{font:600 14px Manrope;color:var(--muted)}
+.items{list-style:none;min-height:152px}
+.items li{display:flex;align-items:center;gap:10px;height:38px;font:600 25px/1 Caveat,cursive}
+.items li .nm{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.qty{display:flex;align-items:center;background:var(--sand);border-radius:999px;font:800 14px Manrope}
+.qty button{width:28px;height:28px;border-radius:50%;font-weight:800;transition:background .2s}
+.qty button:hover{background:#e3d5b8}
+.qty span{min-width:20px;text-align:center}
+.del{width:28px;height:28px;border-radius:50%;color:var(--muted);font:700 16px Manrope;transition:all .2s}
+.del:hover{background:#f6e3e3;color:var(--beet)}
+.empty{font:500 23px/1.6 Caveat,cursive;color:#a99e8a}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--sand);border-radius:999px;padding:4px;margin:20px 0 16px}
+.shop button{font-weight:800;font-size:14px;padding:10px;border-radius:999px;color:var(--muted);transition:all .2s}
+.shop button.on{background:var(--ink);color:#fff}
+.slip .btn{width:100%;justify-content:center}
+.slip .btn.wa{background:#1f7a46;color:#fff}
+.slip .btn.wa:hover{background:#18643a;transform:translateY(-2px)}
+.slip .note{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+
+.listfab{display:none}
+@media (max-width:980px){.listfab{display:flex;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,30px);opacity:0;pointer-events:none;align-items:center;gap:10px;background:var(--mustard);color:var(--ink);font-weight:800;font-size:15px;padding:13px 22px;border-radius:999px;box-shadow:0 16px 34px -12px rgba(0,0,0,.6);transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
+.listfab.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.listfab b{background:var(--ink);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 7px}}
+/* reviews */
+#stimmen{background:var(--cream)}
+.revs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.rv{background:var(--paper);border-radius:var(--r);padding:26px 24px;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+@media (hover:hover){.rv:hover{transform:translateY(-5px);box-shadow:0 0 0 2px var(--beet),0 26px 44px -30px rgba(31,27,22,.5)}}
+.rv .stars{font-size:17px;margin-bottom:12px}
+.rv q{quotes:none;font-size:16.5px;font-weight:600;line-height:1.55;flex:1}
+.rv .who{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.rv .who b{color:var(--ink);display:block;font-size:15px}
+.gsum{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* shops */
+#laeden{background:#f3e9d6}
+.shops{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.sh{background:var(--paper);border-radius:26px;overflow:hidden;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;transition:box-shadow .35s}
+.sh:hover{box-shadow:0 0 0 2px var(--ink),0 30px 50px -34px rgba(31,27,22,.5)}
+.sh .mp{position:relative;height:250px;background:var(--sand)}
+.sh .mp iframe{width:100%;height:100%;border:0;display:block}
+.sh .mp .cover{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;background:transparent;cursor:pointer}
+.sh .mp .cover span{background:rgba(31,27,22,.85);color:#fff;font:700 13px Manrope;padding:8px 14px;border-radius:999px;transition:background .2s}
+.sh .mp .cover:hover span{background:var(--beet)}
+.sh .bd{padding:30px 32px 32px;display:flex;flex-direction:column;flex:1}
+.sh .o{font:800 12px Manrope;letter-spacing:.06em;color:var(--dill)}
+.sh h3{font-size:30px;margin:6px 0 4px}
+.sh .ad{color:var(--muted);font-weight:600}
+.sh .live{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;margin:16px 0 4px}
+.hrs{list-style:none;margin:10px 0 18px}
+.hrs li{display:flex;justify-content:space-between;padding:7px 12px;border-radius:10px;font-size:15.5px;transition:background .2s}
+.hrs li:hover{background:var(--sand)}
+.hrs li.today{background:var(--ink);color:#fff;font-weight:700}
+.hrs li span:last-child{font-variant-numeric:tabular-nums}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.facts span{font-size:13.5px;font-weight:700;background:var(--sand);border-radius:999px;padding:6px 12px}
+.sh .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.sh .acts .btn{padding:13px 20px;font-size:15px}
+
+footer{background:var(--ink);color:#bdb2a0;padding:46px 0 40px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+footer .brand .nm{color:#fff}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .cols{display:flex;flex-wrap:wrap;gap:8px 28px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,17,13,.6);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.mbox{background:var(--paper);border-radius:24px;max-width:460px;width:100%;padding:28px;transform:translateY(20px);transition:transform .35s var(--ease)}
+.modal.open .mbox{transform:none}
+.mbox h3{font-size:22px;margin-bottom:8px}
+.mbox p{color:var(--muted);font-size:15px}
+.bubble{background:#dcf8c6;border-radius:14px 14px 4px 14px;padding:14px 16px;margin:18px 0;font-size:15px;white-space:pre-wrap;max-height:260px;overflow:auto;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.mbox .btn{width:100%;justify-content:center}
+
+/* reveal */
+.rv-in{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv-in.seen{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  nav.main a{padding:9px 9px;font-size:14px}
+  .revs{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:980px){
+  nav.main{display:none}
+  .burger{display:grid}
+  .langs{margin-left:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .collage{height:520px;max-width:600px}
+  .land{grid-template-columns:1fr}
+  .land .li{height:300px;order:-1}
+  .lgrid{grid-template-columns:1fr}
+  .slip{position:relative;top:0}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .fest{grid-template-columns:1fr}
+  .shops{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding:68px 0}
+  .wrap{width:calc(100% - 32px)}
+  .top .wrap{height:64px;gap:12px}
+  .brand .nm small{display:none}
+  .brand .mk{width:36px;height:36px;font-size:18px}
+  .langs button{padding:6px 9px}
+  .draft{font-size:12px;padding:6px 12px}
+  .hero{padding:34px 0 64px}
+  .hero .lead{font-size:17px}
+  .hero .acts .btn{flex:1 1 100%;justify-content:center}
+  .collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ph,.ph.a,.ph.b,.ph.c,.ph.d{position:relative;inset:auto;width:auto;height:auto;padding:7px}
+  .ph img{aspect-ratio:1/1;height:auto}
+  .ph .tag{left:6px;bottom:12px;font-size:12px;padding:4px 8px}
+  .stamp{display:none}
+  .pill{font-size:13.5px;padding:8px 13px 8px 11px}
+  .gsum .pill{width:100%}
+  .grid3{grid-template-columns:1fr}
+  .land .lt{padding:30px 22px}
+  .land h3{font-size:25px}
+  .land ul{grid-template-columns:1fr 1fr;gap:4px 8px}
+  .land li{font-size:15px;padding:8px 6px;gap:8px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chips{grid-template-columns:1fr 1fr}
+  .tabs button{justify-content:center;padding:11px 10px;font-size:14px}
+  .newband{flex-direction:column;align-items:flex-start;padding:22px}
+  .sunday{flex-direction:column;align-items:flex-start}
+  .revs{grid-template-columns:1fr}
+  .sh .bd{padding:24px 22px 26px}
+  .sh .acts .btn{flex:1 1 auto;justify-content:center}
+  .slip{padding:26px 18px 22px;transform:none;background-position:0 85px}
+  .items li{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="draft" id="draft" onclick="if(!event.target.closest('a'))window.open('https://webstudio-mirku.ch/','_blank','noopener')"><span data-t="draft"></span></div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#start" aria-label="Lakomka">
+      <span class="mk">Л</span>
+      <span class="nm">Lakomka<small data-t="brandsub"></small></span>
+    </a>
+    <nav class="main">
+      <a href="#sortiment" data-t="n1"></a>
+      <a href="#laender" data-t="n2"></a>
+      <a href="#feste" data-t="n3"></a>
+      <a href="#liste" data-t="n4"></a>
+      <a href="#laeden" data-t="n5"></a>
+    </nav>
+    <div class="langs" role="group" aria-label="Sprache">
+      <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="ru">RU</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+<div class="mmenu" id="mmenu">
+  <a href="#sortiment" data-t="n1"></a><a href="#laender" data-t="n2"></a><a href="#feste" data-t="n3"></a><a href="#liste" data-t="n4"></a><a href="#laeden" data-t="n5"></a>
+</div>
+
+<main>
+<section class="hero" id="start">
+  <div class="wrap">
+    <div>
+      <span class="kicker" data-t="hk"></span>
+      <h1 data-t="h1"></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="acts">
+        <a class="btn beet" href="#sortiment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-t="c1"></span></a>
+        <a class="btn line" href="#liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><span data-t="c2"></span></a>
+      </div>
+      <div class="status">
+        <a class="pill" href="#laeden"><span class="dot" data-dot="z"></span><b>Zürich</b> <span data-live="z"></span></a>
+        <a class="pill" href="#laeden"><span class="dot" data-dot="s"></span><b>Stansstad</b> <span data-live="s"></span></a>
+      </div>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="ph a"><img src="img/margot.jpg" alt=""><span class="tag"><i>CZ</i>Margot</span></div>
+      <div class="ph b"><img src="img/pribinacek.jpg" alt=""><span class="tag"><i>CZ</i>Pribináček</span></div>
+      <div class="ph c"><img src="img/pierogi2.jpg" alt=""><span class="tag"><i>PL</i>Pierogi</span></div>
+      <div class="ph d"><img src="img/acidko.jpg" alt=""><span class="tag"><i>SK</i>Acidko</span></div>
+      <div class="stamp"><div><span>2</span><b data-t="stamp"></b></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="sortiment">
+  <div class="wrap">
+    <span class="kicker" data-t="sk"></span>
+    <h2 data-t="sh"></h2>
+    <p class="sub" data-t="ss"></p>
+    <div class="grid3">
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/quark.jpg" alt=""></div><div class="tx"><h3 data-t="k1h"></h3><p data-t="k1p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/bryndza.jpg" alt=""></div><div class="tx"><h3 data-t="k2h"></h3><p data-t="k2p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/pierogi.jpg" alt=""></div><div class="tx"><h3 data-t="k3h"></h3><p data-t="k3p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/gurken.jpg" alt=""></div><div class="tx"><h3 data-t="k4h"></h3><p data-t="k4p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/suesses.jpg" alt=""></div><div class="tx"><h3 data-t="k5h"></h3><p data-t="k5p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/getraenke.jpg" alt="" style="object-position:center 40%"></div><div class="tx"><h3 data-t="k6h"></h3><p data-t="k6p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/fisch.jpg" alt=""></div><div class="tx"><h3 data-t="k7h"></h3><p data-t="k7p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/senf.jpg" alt=""></div><div class="tx"><h3 data-t="k8h"></h3><p data-t="k8p"></p></div></article>
+      <article class="cat rv-in"><div class="im"><img loading="lazy" src="img/backen.jpg" alt="" style="object-position:center 35%"></div><div class="tx"><h3 data-t="k9h"></h3><p data-t="k9p"></p></div></article>
+    </div>
+    <div class="newband rv-in">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+      <div><b data-t="nbh"></b><span data-t="nbp"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="laender">
+  <div class="wrap">
+    <span class="kicker" data-t="lk"></span>
+    <h2 data-t="lh"></h2>
+    <p class="sub" data-t="ls"></p>
+    <div class="tabs" id="tabs"></div>
+    <div class="land" id="land">
+      <div class="lt"><h3 id="lName"></h3><p class="from" id="lFrom"></p><ul id="lList"></ul><p class="tip" id="lTip"></p></div>
+      <div class="li"><img id="lImg" src="img/kefir.jpg" alt=""><span class="flagline" id="lCap"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="feste">
+  <div class="wrap">
+    <span class="kicker" data-t="fk"></span>
+    <h2 data-t="fh"></h2>
+    <div class="fest">
+      <article class="fc rv-in"><span class="big">II</span><span class="when" data-t="f1w"></span><h3 data-t="f1h"></h3><p data-t="f1p"></p></article>
+      <article class="fc rv-in"><span class="big">XII</span><span class="when" data-t="f2w"></span><h3 data-t="f2h"></h3><p data-t="f2p"></p></article>
+      <article class="fc rv-in"><span class="big">IV</span><span class="when" data-t="f3w"></span><h3 data-t="f3h"></h3><p data-t="f3p"></p></article>
+    </div>
+    <div class="sunday rv-in">
+      <span class="d" data-t="sund"></span>
+      <p data-t="sunp"></p>
+    </div>
+  </div>
+</section>
+
+<section id="liste">
+  <div class="wrap">
+    <span class="kicker" data-t="ek"></span>
+    <h2 data-t="eh"></h2>
+    <p class="sub" data-t="es"></p>
+    <div class="lgrid">
+      <div id="groups"></div>
+      <aside class="slip" id="slip">
+        <h3><span data-t="slh"></span><small id="cnt"></small></h3>
+        <ul class="items" id="items"></ul>
+        <div class="shop" id="shopSel"><button data-s="z" class="on">Zürich</button><button data-s="s">Stansstad</button></div>
+        <button class="btn wa" id="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg><span data-t="send"></span></button>
+        <p class="note" data-t="snote"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="stimmen">
+  <div class="wrap">
+    <span class="kicker" data-t="rk"></span>
+    <h2 data-t="rh"></h2>
+    <div class="gsum">
+      <span class="pill"><span class="stars">★★★★★</span><b>4,4</b> · <span data-t="rz"></span></span>
+      <span class="pill"><span class="stars">★★★★★</span><b>4,7</b> · <span data-t="rs"></span></span>
+    </div>
+    <div class="revs">
+      <article class="rv rv-in"><span class="stars">★★★★★</span><q data-t="q1"></q><div class="who"><b>Russobalt</b><span data-t="q1w"></span></div></article>
+      <article class="rv rv-in"><span class="stars">★★★★★</span><q data-t="q2"></q><div class="who"><b>Agata Ł.</b><span data-t="q2w"></span></div></article>
+      <article class="rv rv-in"><span class="stars">★★★★★</span><q data-t="q3"></q><div class="who"><b>Rina R.</b><span data-t="q3w"></span></div></article>
+      <article class="rv rv-in"><span class="stars">★★★★★</span><q data-t="q4"></q><div class="who"><b>Chris K.</b><span data-t="q4w"></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="laeden">
+  <div class="wrap">
+    <span class="kicker" data-t="ak"></span>
+    <h2 data-t="ah"></h2>
+    <div class="shops">
+      <article class="sh">
+        <div class="mp"><iframe loading="lazy" title="Karte Zürich" src="https://maps.google.com/maps?q=Ueberlandstrasse%2014,%208051%20Z%C3%BCrich&z=16&output=embed"></iframe><button class="cover" onclick="this.remove()"><span data-t="mapon"></span></button></div>
+        <div class="bd">
+          <span class="o" data-t="zo"></span>
+          <h3>Zürich</h3>
+          <span class="ad">Ueberlandstrasse 14 · 8051 Zürich</span>
+          <span class="live"><span class="dot" data-dot="z"></span><span data-live="z"></span></span>
+          <ul class="hrs" data-hrs="z"></ul>
+          <div class="facts"><span data-t="zf1"></span><span data-t="zf2"></span><span data-t="zf3"></span></div>
+          <div class="acts"><a class="btn beet" href="tel:+41793445599"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>079 344 55 99</a><a class="btn soft" href="https://maps.google.com/?q=Ueberlandstrasse+14,+8051+Z%C3%BCrich" target="_blank" rel="noopener" data-t="route"></a></div>
+        </div>
+      </article>
+      <article class="sh">
+        <div class="mp"><iframe loading="lazy" title="Karte Stansstad" src="https://maps.google.com/maps?q=Zielmatte%202,%206362%20Stansstad&z=16&output=embed"></iframe><button class="cover" onclick="this.remove()"><span data-t="mapon"></span></button></div>
+        <div class="bd">
+          <span class="o" data-t="so"></span>
+          <h3>Stansstad</h3>
+          <span class="ad">Zielmatte 2 · 6362 Stansstad</span>
+          <span class="live"><span class="dot" data-dot="s"></span><span data-live="s"></span></span>
+          <ul class="hrs" data-hrs="s"></ul>
+          <div class="facts"><span data-t="sf1"></span><span data-t="sf2"></span><span data-t="sf3"></span></div>
+          <div class="acts"><a class="btn beet" href="tel:+41795225599"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>079 522 55 99</a><a class="btn soft" href="https://maps.google.com/?q=Zielmatte+2,+6362+Stansstad" target="_blank" rel="noopener" data-t="route"></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#start"><span class="mk">Л</span><span class="nm">Lakomka</span></a>
+    <div class="cols">
+      <a href="mailto:info@lakomka.ch">info@lakomka.ch</a>
+      <a href="https://www.facebook.com/LakomkaZuerich" target="_blank" rel="noopener">Facebook</a>
+      <span data-t="foot"></span>
+    </div>
+  </div>
+</footer>
+
+<button class="listfab" id="listfab"><span data-t="fab"></span><b id="fabn">0</b></button>
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <h3 data-t="mh"></h3>
+    <p data-t="mp"></p>
+    <div class="bubble" id="bubble"></div>
+    <button class="btn beet" id="mclose" data-t="mok"></button>
+  </div>
+</div>
+
+<script>
+const T={
+de:{
+draft:'Website-Entwurf von <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · nur zur Ansicht – Nachrichten und Bestellungen sind noch nicht aktiv.',
+brandsub:'Osteuropäische Spezialitäten',n1:'Sortiment',n2:'Länderreise',n3:'Feste',n4:'Vorbestellen',n5:'Läden',
+hk:'Osteuropäische Spezialitäten · seit 2019',
+h1:'Lakomka heisst <em>Leckermaul</em>.',
+lead:'Quark und Kefir aus Polen, Kofola und Bryndza aus der Slowakei, Pelmeni, Wareniki, geräucherter Fisch und Süsses wie zu Hause. Zwei Läden – in Zürich-Schwamendingen und in Stansstad.',
+c1:'Ins Sortiment',c2:'Einkaufszettel schreiben',stamp:'Läden',
+open:'offen bis',closed:'geschlossen',opens:'öffnet',today:'heute',tomorrow:'morgen',at:'um',
+days:['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'],dshort:['Mo','Di','Mi','Do','Fr','Sa','So'],zu:'geschlossen',
+sk:'Sortiment',sh:'Was bei uns <em>im Regal</em> steht',
+ss:'Neun Abteilungen – vom Quark bis zum Kwas. Und wer etwas nicht findet: einfach fragen, wir suchen mit.',
+k1h:'Milch & Quark',k1p:'Twaróg, Tvaroh, Kefir, Maślanka und Acidko – für Syrniki, Pascha und das Frühstück.',
+k2h:'Käse',k2p:'Bryndza, Oštiepok, Parenica, Korbáčiky und Ser Królewski.',
+k3h:'Pelmeni & Pierogi',k3p:'Pelmeni, Wareniki und Pierogi – auch vegan und glutenfrei. Aus der Truhe direkt in den Topf.',
+k4h:'Eingelegtes',k4p:'Saure Gurken, Sauerkraut und Gemüse im Glas – wie aus Omas Keller.',
+k5h:'Süsses',k5p:'Zefir, Horalky, Margot, Termix und Torten – für alle Leckermäuler.',
+k6h:'Getränke',k6p:'Kofola, Kwas, Borjomi, polnische Fruchtsäfte und tschechisches Bier.',
+k7h:'Fisch & Feinkost',k7p:'Kalt- und heissgeräucherter Fisch, Fischkonserven, Pasteten und Würste.',
+k8h:'Saucen & Suppen',k8p:'Slowakischer Senf, Hamé-Ketchup, kaukasische Saucen – und Suppen wie Borschtsch und Soljanka.',
+k9h:'Backen & Vorrat',k9p:'Buchweizen, Mohn, Gewürze, Mehl und Backzutaten – für Perník, Mohnkuchen und Co.',
+nbh:'Neue Ware kommt direkt aus Polen und der Slowakei.',nbp:'Grössere Mengen? Wir bestellen sie mit der nächsten Lieferung für Sie mit.',
+lk:'Länderreise',lh:'Ganz Osteuropa – <em>in einem Laden</em>',ls:'Wählen Sie ein Land und sehen Sie, was von dort bei uns im Regal steht.',
+fk:'Feste',fh:'Für jedes Fest <em>das Richtige</em>',
+f1w:'Februar · Polen',f1h:'Tłusty Czwartek',f1p:'Am Fetten Donnerstag gibt es bei uns Pączki – frisch und so, wie man sie aus Polen kennt.',
+f2w:'Silvester & Neujahr',f2h:'Olivier und Kiewer Torte',f2p:'Alles für den Olivier-Salat – auch die richtige Wurst dafür – und die Kiewer Torte zum Dessert.',
+f3w:'Ostern',f3h:'Pascha und Syrniki',f3p:'Quark für Pascha und Syrniki, Mohn und Backzutaten für den Osterkuchen.',
+sund:'Sonntags<small>10–18 Uhr</small>',sunp:'<b>Sonntagsverkauf in Zürich:</b> An ausgewählten Sonntagen – zum Beispiel im Advent – sind wir von 10 bis 18 Uhr für Sie da. Die Daten kündigen wir auf Facebook an.',
+ek:'Vorbestellen',eh:'Ihr Einkaufszettel – <em>wir legen alles bereit</em>',
+es:'Tippen Sie an, was Sie brauchen, wählen Sie den Laden und schicken Sie die Liste per WhatsApp. <b>Wir legen alles bereit</b> – Sie holen es nur noch ab.',
+g:[['Milch & Käse',['Twaróg','Kefir','Maślanka','Bryndza','Oštiepok','Pribináček']],['Tiefkühl',['Pelmeni','Wareniki','Pierogi ruskie','Vegane Pelmeni','Blätterteig','Glace']],['Vorrat',['Buchweizen','Sauerkraut','Saure Gurken','Mohn','Senf','Räucherfisch']],['Süsses & Getränke',['Zefir','Horalky','Kiewer Torte','Kofola','Kwas','Borjomi']]],
+fab:'Zum Einkaufszettel',own:'Etwas anderes?',add:'Dazu',slh:'Einkaufszettel',items:'Artikel',empty:'Noch leer – tippen Sie links auf ein Produkt.',
+send:'Per WhatsApp senden',snote:'Abholen im Laden – bezahlt wird vor Ort.',
+mh:'So kommt die Liste an',mp:'Im Entwurf wird nichts gesendet. Auf der fertigen Website öffnet sich hier WhatsApp mit dieser Nachricht an den gewählten Laden.',mok:'Verstanden',
+msg1:'Grüezi Lakomka {s}! Bitte legen Sie mir bereit:',msg2:'Danke!',
+rk:'Bewertungen',rh:'Das sagen <em>unsere Kundinnen und Kunden</em>',rz:'436 Google-Bewertungen · Zürich',rs:'106 Google-Bewertungen · Stansstad',
+q1:'Ein super Laden, wie ein Portal in die Vergangenheit – es gibt alles: Zefir, Sauerkraut, Quark, Kwas, Buchweizen, sogar Kiewer Torte. Sehr gutes Personal.',q1w:'Google · Zürich · aus dem Russischen',
+q2:'Mein Laden für die polnischen Produkte, für die ich in der Schweiz keinen Ersatz finde. Dazu saisonale Aktionen, etwa Pączki am Fetten Donnerstag.',q2w:'Google · Zürich · aus dem Englischen',
+q3:'Sehr guter Laden! Man findet alle bekannten Spezialitäten aus Osteuropa: Buchweizen, Kefir, eingelegten Fisch, die Wurst für den Olivier-Salat, Pelmeni, Kaviar.',q3w:'Google · Zürich · aus dem Englischen',
+q4:'Ein schöner, freundlicher Laden mit grosser Auswahl an osteuropäischen Produkten. Gefällt mir!',q4w:'Google · Stansstad · aus dem Englischen',
+ak:'Unsere Läden',ah:'Zwei Läden, <em>ein Geschmack</em>',mapon:'Karte bewegen',route:'Route',
+zo:'Seit September 2019',zf1:'Haltestelle Waldgarten',zf2:'Parkplätze vor dem Laden',zf3:'Sonntagsverkauf im Advent',
+so:'Seit Oktober 2021',sf1:'170 m² Verkaufsfläche',sf2:'Parkplatz am Eingang',sf3:'Einige Neuheiten nur hier',
+foot:'Entwurf von Julia &amp; Robin Mirku · nur zur Ansicht',
+lands:[
+{c:'PL',n:'Polen',f:'Milchprodukte, Pierogi und Eingelegtes',l:['Twaróg – Quark','Kefir & Maślanka','Pierogi ruskie','Saure Gurken','Fruchtsäfte','Ser Królewski'],t:'Am Fetten Donnerstag gibt es Pączki.',i:'kefir',cap:'Kefir & Maślanka aus Polen'},
+{c:'SK',n:'Slowakei',f:'Käse, Kofola und der berühmte Senf',l:['Kofola','Bryndza','Oštiepok & Korbáčiky','Tvaroh & Acidko','Slowakischer Senf','Horalky'],t:'Der slowakische Senf wird in Bewertungen extra gelobt.',i:'bryndza',cap:'Bryndza aus der Slowakei'},
+{c:'CZ',n:'Tschechien',f:'Desserts, Süsses und Bier',l:['Pribináček','Termix','Margot','Perník','Hamé-Konserven','Tschechisches Bier'],t:'Pribináček – der Klassiker für Kinder und Erwachsene.',i:'termix',cap:'Termix und Pribináček'},
+{c:'UA',n:'Ukraine',f:'Wareniki, Torten und Süsses',l:['Wareniki','Kiewer Torte','Kuchen & Süsses','Käse','Salo'],t:'Die Kiewer Torte – fürs Fest oder einfach so.',i:'suesses',cap:'Aus unserem Süsswarenregal'},
+{c:'GE',n:'Kaukasus',f:'Georgisches Mineralwasser, Saucen und Suppen',l:['Borjomi','Kaukasische Saucen','Borschtsch','Soljanka','Gewürze'],t:'Borjomi – das Mineralwasser aus Georgien.',i:'glaeser',cap:'Aus unserem Konservenregal'},
+{c:'☕',n:'Tee-Regal',f:'Schwarz- und Kräutertee aus sieben Ländern',l:['Rumänien','Bulgarien','Tschechien','Slowakei','Litauen','Lettland','Ukraine'],t:'Sieben Länder, ein Regal.',i:'backen',cap:'Unsere Regale'}
+]},
+en:{
+draft:'Website draft by <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · preview only – messages and orders are not active yet.',
+brandsub:'Eastern European specialities',n1:'Products',n2:'By country',n3:'Holidays',n4:'Pre-order',n5:'Shops',
+hk:'Eastern European specialities · since 2019',
+h1:'Lakomka means <em>sweet tooth</em>.',
+lead:'Quark and kefir from Poland, Kofola and bryndza from Slovakia, pelmeni, varenyky, smoked fish and sweets just like at home. Two shops – in Zurich-Schwamendingen and in Stansstad.',
+c1:'See the range',c2:'Write a shopping list',stamp:'shops',
+open:'open until',closed:'closed',opens:'opens',today:'today',tomorrow:'tomorrow',at:'at',
+days:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'],dshort:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],zu:'closed',
+sk:'Products',sh:'What\'s <em>on our shelves</em>',
+ss:'Nine departments – from quark to kvass. Can\'t find something? Just ask, we\'ll help you look.',
+k1h:'Dairy & quark',k1p:'Twaróg, tvaroh, kefir, maślanka and Acidko – for syrniki, paskha and breakfast.',
+k2h:'Cheese',k2p:'Bryndza, oštiepok, parenica, korbáčiky and Ser Królewski.',
+k3h:'Pelmeni & pierogi',k3p:'Pelmeni, varenyky and pierogi – vegan and gluten-free too. Straight from the freezer into the pot.',
+k4h:'Pickles',k4p:'Pickled cucumbers, sauerkraut and vegetables in jars – just like from grandma\'s cellar.',
+k5h:'Sweets',k5p:'Zefir, Horalky, Margot, Termix and cakes – for every sweet tooth.',
+k6h:'Drinks',k6p:'Kofola, kvass, Borjomi, Polish fruit juices and Czech beer.',
+k7h:'Fish & deli',k7p:'Cold- and hot-smoked fish, tinned fish, pâtés and sausages.',
+k8h:'Sauces & soups',k8p:'Slovak mustard, Hamé ketchup, Caucasian sauces – and soups like borscht and solyanka.',
+k9h:'Baking & pantry',k9p:'Buckwheat, poppy seed, spices, flour and baking ingredients – for perník, poppy seed cake and more.',
+nbh:'New stock comes straight from Poland and Slovakia.',nbp:'Need larger quantities? We\'ll order them for you with the next delivery.',
+lk:'By country',lh:'All of Eastern Europe – <em>in one shop</em>',ls:'Pick a country and see what we stock from there.',
+fk:'Holidays',fh:'Something for <em>every holiday</em>',
+f1w:'February · Poland',f1h:'Tłusty Czwartek',f1p:'On Fat Thursday we have pączki – fresh, just the way you know them from Poland.',
+f2w:'New Year\'s Eve & New Year',f2h:'Olivier and Kyiv cake',f2p:'Everything for Olivier salad – including the right sausage for it – and Kyiv cake for dessert.',
+f3w:'Easter',f3h:'Paskha and syrniki',f3p:'Quark for paskha and syrniki, poppy seed and baking ingredients for the Easter cake.',
+sund:'Sundays<small>10 am–6 pm</small>',sunp:'<b>Sunday opening in Zurich:</b> on selected Sundays – in Advent, for example – we\'re open from 10 am to 6 pm. We announce the dates on Facebook.',
+ek:'Pre-order',eh:'Your shopping list – <em>we\'ll have it ready</em>',
+es:'Tap what you need, choose the shop and send the list via WhatsApp. <b>We\'ll have everything ready</b> – you just pick it up.',
+g:[['Dairy & cheese',['Twaróg','Kefir','Maślanka','Bryndza','Oštiepok','Pribináček']],['Frozen',['Pelmeni','Varenyky','Pierogi ruskie','Vegan pelmeni','Puff pastry','Ice cream']],['Pantry',['Buckwheat','Sauerkraut','Pickles','Poppy seed','Mustard','Smoked fish']],['Sweets & drinks',['Zefir','Horalky','Kyiv cake','Kofola','Kvass','Borjomi']]],
+fab:'View shopping list',own:'Something else?',add:'Add',slh:'Shopping list',items:'items',empty:'Still empty – tap a product on the left.',
+send:'Send via WhatsApp',snote:'Pick up in the shop – pay on site.',
+mh:'This is how your list arrives',mp:'Nothing is sent in this draft. On the finished website, WhatsApp opens here with this message to the shop you chose.',mok:'Got it',
+msg1:'Hello Lakomka {s}! Please put these aside for me:',msg2:'Thank you!',
+rk:'Reviews',rh:'What <em>our customers</em> say',rz:'436 Google reviews · Zurich',rs:'106 Google reviews · Stansstad',
+q1:'A super shop, like a portal into the past – they have everything: zefir, sauerkraut, quark, kvass, buckwheat, even Kyiv cake. Very good staff.',q1w:'Google · Zurich · translated from Russian',
+q2:'My go-to for the Polish products I struggle to find replacements for in Switzerland. They also do seasonal actions, like donuts on Fat Thursday.',q2w:'Google · Zurich',
+q3:'Very good grocery store! You can find all the well-known specialities from Eastern Europe: buckwheat, kefir, pickled fish, the special sausage for Olivier salad, pelmeni, caviar.',q3w:'Google · Zurich',
+q4:'Nice friendly shop with a wide variety of Eastern European products. I like it!',q4w:'Google · Stansstad',
+ak:'Our shops',ah:'Two shops, <em>one taste</em>',mapon:'Move the map',route:'Directions',
+zo:'Since September 2019',zf1:'Waldgarten stop',zf2:'Parking in front',zf3:'Sunday opening in Advent',
+so:'Since October 2021',sf1:'170 m² of shop floor',sf2:'Parking at the entrance',sf3:'Some new products only here',
+foot:'Draft by Julia &amp; Robin Mirku · preview only',
+lands:[
+{c:'PL',n:'Poland',f:'Dairy, pierogi and pickles',l:['Twaróg – quark','Kefir & maślanka','Pierogi ruskie','Pickled cucumbers','Fruit juices','Ser Królewski'],t:'On Fat Thursday we have pączki.',i:'kefir',cap:'Kefir & maślanka from Poland'},
+{c:'SK',n:'Slovakia',f:'Cheese, Kofola and the famous mustard',l:['Kofola','Bryndza','Oštiepok & korbáčiky','Tvaroh & Acidko','Slovak mustard','Horalky'],t:'Reviewers single out the Slovak mustard.',i:'bryndza',cap:'Bryndza from Slovakia'},
+{c:'CZ',n:'Czechia',f:'Desserts, sweets and beer',l:['Pribináček','Termix','Margot','Perník','Hamé tins','Czech beer'],t:'Pribináček – the classic for kids and grown-ups.',i:'termix',cap:'Termix and Pribináček'},
+{c:'UA',n:'Ukraine',f:'Varenyky, cakes and sweets',l:['Varenyky','Kyiv cake','Cakes & sweets','Cheese','Salo'],t:'Kyiv cake – for a celebration or just because.',i:'suesses',cap:'From our sweets shelf'},
+{c:'GE',n:'Caucasus',f:'Georgian mineral water, sauces and soups',l:['Borjomi','Caucasian sauces','Borscht','Solyanka','Spices'],t:'Borjomi – the mineral water from Georgia.',i:'glaeser',cap:'From our jar shelf'},
+{c:'☕',n:'Tea shelf',f:'Black and herbal teas from seven countries',l:['Romania','Bulgaria','Czechia','Slovakia','Lithuania','Latvia','Ukraine'],t:'Seven countries, one shelf.',i:'backen',cap:'Our shelves'}
+]},
+ru:{
+draft:'Черновик сайта от <b><a href="https://webstudio-mirku.ch/" target="_blank" rel="noopener">Julia &amp; Robin Mirku</a></b> · только для просмотра — сообщения и заказы пока не работают.',
+brandsub:'Восточноевропейские продукты',n1:'Ассортимент',n2:'По странам',n3:'Праздники',n4:'Предзаказ',n5:'Магазины',
+hk:'Восточноевропейские продукты · с 2019 года',
+h1:'Лакомка — <em>вкус дома</em> в Швейцарии.',
+lead:'Польский творог и кефир, словацкая Kofola и брынза, пельмени, вареники, копчёная рыба и сладости — как дома. Два магазина: в Цюрихе (Шваммендинген) и в Штансштаде.',
+c1:'Смотреть ассортимент',c2:'Составить список',stamp:'магазина',
+open:'открыто до',closed:'закрыто',opens:'откроется',today:'сегодня',tomorrow:'завтра',at:'в',
+days:['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'],dshort:['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],zu:'закрыто',
+sk:'Ассортимент',sh:'Что у нас <em>на полках</em>',
+ss:'Девять отделов — от творога до кваса. Не нашли что-то? Спросите — поищем вместе.',
+k1h:'Молочное и творог',k1p:'Творог, кефир, пахта (maślanka) и Acidko — для сырников, пасхи и завтрака.',
+k2h:'Сыры',k2p:'Брынза, оштепок, пареница, корбачики и Ser Królewski.',
+k3h:'Пельмени и вареники',k3p:'Пельмени, вареники и пироги — есть веганские и без глютена. Из морозилки — сразу в кастрюлю.',
+k4h:'Соленья',k4p:'Солёные огурцы, квашеная капуста и овощи в банках — как из бабушкиного погреба.',
+k5h:'Сладкое',k5p:'Зефир, Horalky, Margot, Termix и торты — для всех лакомок.',
+k6h:'Напитки',k6p:'Kofola, квас, Боржоми, польские соки и чешское пиво.',
+k7h:'Рыба и деликатесы',k7p:'Рыба холодного и горячего копчения, рыбные консервы, паштеты и колбасы.',
+k8h:'Соусы и супы',k8p:'Словацкая горчица, кетчуп Hamé, кавказские соусы — и супы: борщ, солянка.',
+k9h:'Выпечка и бакалея',k9p:'Гречка, мак, специи, мука и всё для выпечки — для пряников, маковых пирогов и не только.',
+nbh:'Новый товар приходит напрямую из Польши и Словакии.',nbp:'Нужно больше? Закажем для вас со следующей поставкой.',
+lk:'По странам',lh:'Вся Восточная Европа — <em>в одном магазине</em>',ls:'Выберите страну — и посмотрите, что у нас есть оттуда.',
+fk:'Праздники',fh:'К каждому празднику — <em>своё</em>',
+f1w:'Февраль · Польша',f1h:'Жирный четверг',f1p:'В Tłusty Czwartek у нас пончики-pączki — свежие, как в Польше.',
+f2w:'Новый год',f2h:'Оливье и Киевский торт',f2p:'Всё для оливье — и та самая колбаса — и Киевский торт на десерт.',
+f3w:'Пасха',f3h:'Пасха и сырники',f3p:'Творог для пасхи и сырников, мак и всё для куличей.',
+sund:'По воскресеньям<small>10:00–18:00</small>',sunp:'<b>Воскресная торговля в Цюрихе:</b> в отдельные воскресенья — например, перед Рождеством — мы открыты с 10 до 18. Даты объявляем в Facebook.',
+ek:'Предзаказ',eh:'Ваш список покупок — <em>мы всё приготовим</em>',
+es:'Отметьте, что нужно, выберите магазин и отправьте список в WhatsApp. <b>Мы всё соберём</b> — вам останется только забрать.',
+g:[['Молочное и сыр',['Творог','Кефир','Пахта','Брынза','Оштепок','Pribináček']],['Заморозка',['Пельмени','Вареники','Pierogi ruskie','Веганские пельмени','Слоёное тесто','Мороженое']],['Бакалея',['Гречка','Квашеная капуста','Огурчики','Мак','Горчица','Копчёная рыба']],['Сладкое и напитки',['Зефир','Horalky','Киевский торт','Kofola','Квас','Боржоми']]],
+fab:'К списку покупок',own:'Что-то ещё?',add:'Добавить',slh:'Список покупок',items:'шт.',empty:'Пока пусто — нажмите на продукт слева.',
+send:'Отправить в WhatsApp',snote:'Забрать в магазине — оплата на месте.',
+mh:'Так придёт ваш список',mp:'В черновике ничего не отправляется. На готовом сайте здесь откроется WhatsApp с этим сообщением в выбранный магазин.',mok:'Понятно',
+msg1:'Здравствуйте, Лакомка {s}! Отложите, пожалуйста:',msg2:'Спасибо!',
+rk:'Отзывы',rh:'Что говорят <em>наши покупатели</em>',rz:'436 отзывов в Google · Цюрих',rs:'106 отзывов в Google · Штансштад',
+q1:'Супер магазин, как портал в прошлое — есть всё: зефир, квашеная капуста, творог, квас, гречка, даже Киевский торт. Очень хороший персонал.',q1w:'Google · Цюрих',
+q2:'Мой магазин для польских продуктов, которым в Швейцарии не найти замены. А ещё сезонные акции — например, пончики в Жирный четверг.',q2w:'Google · Цюрих · перевод с английского',
+q3:'Очень хороший магазин! Здесь есть все известные деликатесы Восточной Европы: гречка, кефир, маринованная рыба, колбаса для оливье, пельмени, икра.',q3w:'Google · Цюрих · перевод с английского',
+q4:'Приятный, дружелюбный магазин с большим выбором восточноевропейских продуктов. Мне нравится!',q4w:'Google · Штансштад · перевод с английского',
+ak:'Наши магазины',ah:'Два магазина — <em>один вкус</em>',mapon:'Двигать карту',route:'Маршрут',
+zo:'С сентября 2019',zf1:'Остановка Waldgarten',zf2:'Парковка у входа',zf3:'Воскресенья перед Рождеством',
+so:'С октября 2021',sf1:'170 м² торгового зала',sf2:'Парковка у входа',sf3:'Некоторые новинки — только здесь',
+foot:'Черновик от Julia &amp; Robin Mirku · только для просмотра',
+lands:[
+{c:'PL',n:'Польша',f:'Молочное, пироги и соленья',l:['Творог (twaróg)','Кефир и пахта','Pierogi ruskie','Солёные огурцы','Фруктовые соки','Ser Królewski'],t:'В Жирный четверг у нас пончики-pączki.',i:'kefir',cap:'Кефир и пахта из Польши'},
+{c:'SK',n:'Словакия',f:'Сыры, Kofola и знаменитая горчица',l:['Kofola','Брынза','Оштепок и корбачики','Творог и Acidko','Словацкая горчица','Horalky'],t:'Словацкую горчицу отдельно хвалят в отзывах.',i:'bryndza',cap:'Брынза из Словакии'},
+{c:'CZ',n:'Чехия',f:'Десерты, сладости и пиво',l:['Pribináček','Termix','Margot','Пряник Perník','Консервы Hamé','Чешское пиво'],t:'Pribináček — классика для детей и взрослых.',i:'termix',cap:'Termix и Pribináček'},
+{c:'UA',n:'Украина',f:'Вареники, торты и сладости',l:['Вареники','Киевский торт','Пирожные и сладости','Сыры','Сало'],t:'Киевский торт — к празднику или просто так.',i:'suesses',cap:'С нашей полки сладостей'},
+{c:'GE',n:'Кавказ',f:'Грузинская минералка, соусы и супы',l:['Боржоми','Кавказские соусы','Борщ','Солянка','Специи'],t:'Боржоми — минеральная вода из Грузии.',i:'glaeser',cap:'С нашей полки консервов'},
+{c:'☕',n:'Чайная полка',f:'Чёрный и травяной чай из семи стран',l:['Румыния','Болгария','Чехия','Словакия','Литва','Латвия','Украина'],t:'Семь стран — одна полка.',i:'backen',cap:'Наши полки'}
+]}
+};
+// hours: [open,close] minutes per weekday Mon..Sun
+const H={z:[[480,1200],[480,1200],[480,1200],[480,1200],[480,1200],[480,1140],null],s:[[480,1140],[480,1140],[480,1140],[480,1140],[480,1140],[480,1080],null]};
+let L='de',landIdx=0,shop='z';const list=[];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function zNow(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return{d:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].indexOf(o.weekday),m:+o.hour*60+ +o.minute}}
+function live(){const t=T[L],n=zNow();['z','s'].forEach(k=>{const h=H[k][n.d];let txt,st;
+ if(h&&n.m>=h[0]&&n.m<h[1]){st='open';txt=t.open+' '+fm(h[1])}
+ else{st='closed';let nd=null,lab='';if(h&&n.m<h[0]){nd=n.d}else{for(let i=1;i<8;i++){const d=(n.d+i)%7;if(H[k][d]){nd=d;lab=i===1?t.tomorrow:t.dshort[d];break}}}
+  txt=t.closed+' · '+t.opens+' '+(lab?lab+' ':'')+(L==='ru'?t.at+' ':'')+fm(H[k][nd][0])}
+ $$('[data-live="'+k+'"]').forEach(e=>e.textContent=txt);$$('[data-dot="'+k+'"]').forEach(e=>e.className='dot '+st);
+ const ul=$('[data-hrs="'+k+'"]');ul.innerHTML='';const rows=[[0,4],[5,5],[6,6]];rows.forEach(([a,b])=>{const h2=H[k][a];const li=document.createElement('li');if(n.d>=a&&n.d<=b)li.className='today';li.innerHTML='<span>'+(a===b?t.days[a]:t.dshort[a]+' – '+t.dshort[b])+'</span><span>'+(h2?fm(h2[0])+' – '+fm(h2[1]):t.zu)+'</span>';ul.appendChild(li)})})}
+function lang(l){L=l;const t=T[l];document.documentElement.lang=l==='de'?'de-CH':l;$$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v!==undefined)e.innerHTML=v});$$('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ $('.own input')&&($('.own input').placeholder=t.own);
+ document.title=l==='ru'?'Лакомка — восточноевропейские продукты · Цюрих и Штансштад':l==='en'?'Lakomka – Eastern European specialities · Zurich & Stansstad':'Lakomka – Osteuropäische Spezialitäten · Zürich & Stansstad';
+ tabs();showLand(landIdx,true);groups();render();live();try{localStorage.setItem('lk_lang',l)}catch(e){}
+ const u=new URL(location);u.searchParams.set('lang',l);history.replaceState(null,'',u)}
+function tabs(){const box=$('#tabs');box.innerHTML='';T[L].lands.forEach((x,i)=>{const b=document.createElement('button');b.innerHTML='<i>'+x.c+'</i>'+x.n;if(i===landIdx)b.className='on';b.onclick=()=>showLand(i);box.appendChild(b)})}
+function showLand(i,instant){landIdx=i;$$('#tabs button').forEach((b,k)=>b.classList.toggle('on',k===i));const x=T[L].lands[i],land=$('#land'),img=$('#lImg');
+ const fill=()=>{$('#lName').textContent=x.n;$('#lFrom').textContent=x.f;$('#lList').innerHTML=x.l.map(s=>'<li>'+s+'</li>').join('');$('#lTip').textContent=x.t;$('#lCap').textContent=x.cap};
+ const src='img/'+x.i+'.jpg';
+ if(instant){fill();img.src=src;return}
+ land.classList.add('swap');img.classList.add('out');setTimeout(()=>{fill();img.src=src;land.classList.remove('swap');img.onload=()=>img.classList.remove('out');if(img.complete)img.classList.remove('out')},260)}
+function groups(){const box=$('#groups');box.innerHTML='';T[L].g.forEach(([h,arr])=>{const d=document.createElement('div');d.className='grp';d.innerHTML='<h4>'+h+'</h4>';const c=document.createElement('div');c.className='chips';arr.forEach(name=>{const b=document.createElement('button');b.className='chip'+(list.find(x=>x.n===name)?' on':'');b.textContent=name;b.onclick=()=>{const f=list.findIndex(x=>x.n===name);if(f>-1)list.splice(f,1);else list.push({n:name,q:1});render();b.classList.toggle('on',f===-1)};c.appendChild(b)});d.appendChild(c);box.appendChild(d)});
+ const o=document.createElement('form');o.className='own';o.innerHTML='<input maxlength="40" placeholder="'+T[L].own+'"><button type="submit">'+T[L].add+'</button>';o.onsubmit=e=>{e.preventDefault();const v=o.querySelector('input').value.trim();if(v&&!list.find(x=>x.n===v)){list.push({n:v,q:1});render()}o.querySelector('input').value=''};box.appendChild(o)}
+function render(){const ul=$('#items'),t=T[L];ul.innerHTML='';if(!list.length){ul.innerHTML='<li class="empty">'+t.empty+'</li>'}
+ list.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML='<span class="nm"></span><span class="qty"><button aria-label="-">−</button><span>'+x.q+'</span><button aria-label="+">+</button></span><button class="del" aria-label="×">×</button>';li.querySelector('.nm').textContent=x.n;const [m,p]=li.querySelectorAll('.qty button');m.onclick=()=>{if(x.q>1){x.q--;render()}};p.onclick=()=>{if(x.q<20){x.q++;render()}};li.querySelector('.del').onclick=()=>{list.splice(i,1);render();groups()};ul.appendChild(li)});
+ const n=list.reduce((a,x)=>a+x.q,0);$('#cnt').textContent=n?n+' '+t.items:'';$('#fabn').textContent=n;fabUpd()}
+let slipVis=false,listVis=false;function fabUpd(){$('#listfab').classList.toggle('show',list.length>0&&listVis&&!slipVis)}
+if('IntersectionObserver' in window){new IntersectionObserver(e=>{slipVis=e[0].isIntersecting;fabUpd()}).observe($('#slip'));new IntersectionObserver(e=>{listVis=e[0].isIntersecting;fabUpd()}).observe($('#liste'))}
+$('#listfab').onclick=()=>$('#slip').scrollIntoView({behavior:'smooth',block:'center'});
+$('#shopSel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shop=b.dataset.s;$$('#shopSel button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#send').onclick=()=>{const t=T[L];if(!list.length){$('#items').animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:300});return}
+ $('#bubble').textContent=t.msg1.replace('{s}',shop==='z'?'Zürich':'Stansstad')+'\n'+list.map(x=>'• '+x.q+' × '+x.n).join('\n')+'\n'+t.msg2;$('#modal').classList.add('open')};
+$('#mclose').onclick=()=>$('#modal').classList.remove('open');$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
+$$('.langs button').forEach(b=>b.onclick=()=>lang(b.dataset.l));
+// header slides up on scroll down
+let ly=0;const hdr=$('#top');addEventListener('scroll',()=>{const y=scrollY;hdr.classList.toggle('scrolled',y>10);if(y>ly&&y>260&&!$('#mmenu').classList.contains('open'))hdr.classList.add('hide');else if(y<ly)hdr.classList.remove('hide');ly=y},{passive:true});
+$('#burger').onclick=()=>{$('#burger').classList.toggle('x',$('#mmenu').classList.toggle('open'))};$$('#mmenu a').forEach(a=>a.onclick=()=>{$('#mmenu').classList.remove('open');$('#burger').classList.remove('x')});
+// tap highlight on phones
+$$('.cat').forEach(c=>c.addEventListener('click',()=>{if(matchMedia('(hover:none)').matches){$$('.cat').forEach(x=>x!==c&&x.classList.remove('tap'));c.classList.toggle('tap')}}));
+// reveal
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px 120px 0px'});$$('.rv-in').forEach(e=>io.observe(e))}else $$('.rv-in').forEach(e=>e.classList.add('seen'));
+let start='de';try{start=localStorage.getItem('lk_lang')||'de'}catch(e){}const qp=new URLSearchParams(location.search).get('lang');if(['de','en','ru'].includes(qp))start=qp;
+lang(start);setInterval(live,60000);
+</script>
+</body>
+</html>
