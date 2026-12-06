@@ -1180,5 +1180,15 @@ function sentBr(){
 let sbT;addEventListener('resize',()=>{clearTimeout(sbT);sbT=setTimeout(sentBr,150)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sentBr);addEventListener('load',sentBr);
 </script>
+<script>
+/* v24: on a computer the delivery note on the first screen always fits the window height in full (scaled proportionally); phones and tablets unchanged */
+(function(){var mq=matchMedia('(min-width:981px) and (hover:hover) and (pointer:fine)');
+function fit(){var n=document.querySelector('.hero .note'),w=document.querySelector('.hero>.wrap');if(!n||!w)return;
+n.style.zoom='';n.style.alignSelf='';n.style.width='';n.style.justifySelf='';if(!mq.matches)return;
+var top=w.getBoundingClientRect().top+scrollY,nw=n.offsetWidth,h=n.offsetHeight+12,av=innerHeight-top-22;
+if(h>av){var z=Math.max(.55,av/h);n.style.width=nw+'px';n.style.zoom=z.toFixed(3);n.style.alignSelf='start';n.style.justifySelf='end';}}
+if(typeof lang==='function'){var _l=lang;lang=function(l){var r=_l.apply(this,arguments);fit();return r};}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);fit();})();
+</script>
 </body>
 </html>
